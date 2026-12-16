@@ -13,11 +13,12 @@
     
     (define fc-mixin
       (mixin (racket:text<%> text:autocomplete<%>) (get-dir<%>)
-        (inherit get-text get-backward-sexp get-start-position)
+        (inherit get-text get-backward-sexp get-start-position is-stopped?)
 
         (define/private (check-path pos)
           (and-let*
-           ([start (get-backward-sexp pos)]
+           ([(not (is-stopped?))]
+            [start (get-backward-sexp pos)]
             [str (get-text start pos)]
             [start (cond
                      [(string-prefix? str "\"")
